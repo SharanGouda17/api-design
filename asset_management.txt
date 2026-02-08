@@ -1,0 +1,215 @@
+                     project name : "IT Asset Management System"
+
+
+**Creative Freedoms Taken in the Project
+-------------------------------------
+
+1. Product Name
+   The product name "IT Asset Management System" was chosen to clearly describe
+   the purpose of the application.
+
+2. Application Type
+   It was assumed that the system would be a web-based application accessible
+   through a browser, as the client did not specify any platform preferences.
+
+3. Target Audience
+   The solution was designed for small to mid-sized organizations
+
+4. Scope of the First Version (MVP)
+   A Minimum Viable Product approach was taken, focusing on core asset tracking,
+   assignment, and reporting features, while keeping advanced features for
+   future phases.
+
+5. User Roles
+   Standard roles such as Admin and IT Staff were defined to manage access and
+   permissions.
+
+6. Asset Categories
+   Common IT asset categories such as laptops, desktops, servers, and software
+   licenses were included by default due to lack of specific asset definitions.
+
+7. Notification Mechanism
+   Email and in-application notifications were included as default notification
+   channels without explicit client instruction.
+
+8. User Interface Style
+   A clean and simple enterprise-style dashboard UI was assumed to ensure ease
+   of use and quick adoption by non-technical users.
+
+9. Reporting Format
+   Reports were assumed to be downloadable in common formats such as Excel and
+   PDF for easy sharing and auditing.
+
+10. Deployment Model
+    Cloud-based deployment was assumed for easier access and maintenance, as
+    on-premise requirements were not specified by the client.
+
+
+
+**feature list
+-------------------------------------------------
+
+1. Asset Inventory Management
+
+What it does
+      •	Stores all IT assets in one place.
+      •	Shows asset details like model, serial number, warranty, and status.
+
+Example
+An IT admin opens the dashboard and sees a list of all laptops, servers, and network devices with their current status.
+
+
+2. Asset Assignment to Employees 
+What it does
+   •	 Assigns devices to employees.
+   • Keeps history of who used what.
+
+Example
+A new employee joins. The IT admin assigns a laptop and monitor to them, and the system records the assignment date.
+
+Displayed info
+      •	Employee Name
+      •	Assigned Assets
+      •	Assignment Date
+      •	Return Status
+
+
+3. Software & License Management 
+What it does
+   • Tracks software licenses.
+   • Prevents overuse or license expiry.
+
+Example
+The system shows Microsoft Office licenses: 50 purchased, 47 in use, 3 available.
+
+Key highlights
+      •	License expiry alerts
+      •	Compliance status
+      •	Cost per license
+
+
+4. Maintenance & Incident Tracking 
+What it does
+   • Logs hardware issues.
+   • Tracks repair costs and downtime.
+
+Example
+A laptop battery issue is logged and sent for repair. The repair history is saved for future reference.
+
+Data tracked
+      •	Issue description
+      •	Repair vendor
+      •	Cost
+      •	Repair status
+
+
+5. Dashboard & Analytics 
+What it does
+  • Gives a quick overview of IT assets.
+  • Helps management make decisions.
+
+Example
+The CIO opens the dashboard and instantly sees asset health, costs, and risks.
+Widgets
+      •	Total assets
+      •	Assets expiring soon
+      •	Assigned vs unassigned
+      •	Cost distribution
+
+6. Alerts & Notifications 
+What it does
+   •	Sends reminders before problems occur.
+
+Example
+IT admin receives an email:
+“⚠️ Warranty expiring for 5 laptops in 14 days”
+
+Common alerts
+      •	Warranty expiry
+      •	License renewal
+      •	Asset return reminder
+
+
+7. QR Code / Barcode Asset Tracking 
+
+What it does
+  •	Quickly identify assets
+  •Speeds up audits
+Example
+IT staff scans a QR code on a laptop and instantly sees its full details.
+
+
+8. Reports & Data Export
+    Generates downloadable reports in Excel or PDF formats for audits and reviews.
+
+
+*Assumptions Made About the Client’s Requirements
+------------------------------------------------
+
+1. The client requires a centralized system instead of using spreadsheets
+   or manual records to manage IT assets.
+
+2. The system will be used primarily by internal IT staff and administrators,
+   not by external users or customers.
+
+3. The client’s organization owns multiple IT assets such as laptops, desktops,
+   servers, network devices, and software licenses.
+
+4. Role-based access is required, with different permission levels such as
+   Admin and IT Staff.
+
+5. Asset assignment to employees or departments is an important requirement
+   for tracking accountability.
+
+6. The client needs visibility into asset lifecycle information such as
+   purchase date, warranty period, and current status.
+
+7. Software license tracking is required to avoid compliance and renewal issues.
+
+8. Reports and summaries are required for audits, reviews, and management
+   decision-making.
+
+9. The system is expected to be web-based and accessible through a browser.
+
+10. Mobile application support is not required in the initial phase of the project.
+
+11. The client prefers a simple and easy-to-use interface over highly complex
+    or advanced technical features.
+
+12. Data security and controlled access are important due to the sensitivity
+    of asset and employee information.
+
+
+*Questions for the Next Client Meeting
+-------------------------------------
+
+1. What type of organization will use this system (startup, school, corporate)?
+
+2. Approximately how many IT assets need to be managed initially?
+
+3. Which asset types are most important to you (laptops, desktops, servers,
+   software licenses, network devices)?
+
+4. Who will be the primary users of the system (IT admin, IT staff, managers)?
+
+5. Do you require role-based access control for different users?
+
+6. Is tracking asset assignment to employees or departments mandatory?
+
+7. Do you want to track software licenses and their expiry dates?
+
+8. What kind of reports do you expect from the system (basic summary or detailed reports)?
+
+9. How often do you need notifications (warranty expiry, license renewal, maintenance)?
+
+10. Do you have any existing system or data (Excel sheets) that needs to be migrated?
+
+11. Is multi-location support required or will assets be managed from a single location?
+
+12. Are there any specific security or compliance requirements we should follow?
+
+13. Do you expect this system to integrate with other tools in the future?
+
+14. What is your expected timeline for the first version (MVP) of the system?
+
+15. Are there any features you consider optional or can be added in later phases?
