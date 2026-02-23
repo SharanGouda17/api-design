@@ -1,0 +1,235 @@
+============================================================
+PROJECT NAME: Asset Management System API
+VERSION: v1
+BASE URL: /api/v1
+ARCHITECTURE STYLE: REST
+AUTHENTICATION: Not implemented (can be added later)
+============================================================
+
+
+============================================================
+ENTITY: User
+============================================================
+
+DESCRIPTION:
+Represents a system user who can own and manage assets.
+
+DATABASE FIELDS:
+- id (UUID, Primary Key, auto-generated)
+- username (String, Required, Unique, Min Length: 3, Max Length: 50)
+- email (String, Required, Unique, Valid Email Format)
+- password_hash (String, Required)
+- role (String, Required, Enum: ["admin", "manager", "viewer"])
+- created_at (Datetime, Auto-generated)
+
+------------------------------------------------------------
+ENDPOINTS:
+------------------------------------------------------------
+
+1) CREATE USER
+POST /api/v1/users
+Description:
+    Creates a new user in the system.
+
+Request Body:
+    {
+        "username": "john_doe",
+        "email": "john@example.com",
+        "password": "string",
+        "role": "admin"
+    }
+
+Response:
+    201 Created
+    Returns created user (excluding password)
+
+Errors:
+    400 Bad Request (invalid input)
+    409 Conflict (duplicate username/email)
+
+
+2) GET ALL USERS
+GET /api/v1/users
+Description:
+    Retrieves a list of all users.
+
+Query Parameters:
+    - skip (int, default=0)
+    - limit (int, default=10)
+
+Response:
+    200 OK
+    Returns list of users
+
+
+3) GET USER BY ID
+GET /api/v1/users/{user_id}
+Description:
+    Retrieves a single user by UUID.
+
+Path Parameters:
+    - user_id (UUID)
+
+Response:
+    200 OK
+    404 Not Found (if user does not exist)
+
+
+4) UPDATE USER
+PUT /api/v1/users/{user_id}
+Description:
+    Updates user details.
+
+Request Body:
+    Any of the following fields:
+    - username
+    - email
+    - role
+
+Response:
+    200 OK
+    404 Not Found
+
+
+5) DELETE USER
+DELETE /api/v1/users/{user_id}
+Description:
+    Deletes a user from the system.
+
+Response:
+    200 OK
+    404 Not Found
+
+
+
+============================================================
+ENTITY: Asset
+============================================================
+
+DESCRIPTION:
+Represents a physical or digital asset owned by a user.
+
+DATABASE FIELDS:
+- id (UUID, Primary Key, auto-generated)
+- name (String, Required, Min Length: 2, Max Length: 100)
+- description (String, Optional, Max Length: 500)
+- category (String, Required)
+- purchase_date (Date, Optional)
+- value (Float, Required, Must be >= 0)
+- status (String, Required, Enum: ["active", "maintenance", "retired"])
+- owner_id (UUID, Required, Foreign Key → User.id)
+- created_at (Datetime, Auto-generated)
+
+------------------------------------------------------------
+ENDPOINTS:
+------------------------------------------------------------
+
+1) CREATE ASSET
+POST /api/v1/assets
+Description:
+    Creates a new asset and assigns it to a user.
+
+Request Body:
+    {
+        "name": "Laptop",
+        "description": "MacBook Pro 16 inch",
+        "category": "Electronics",
+        "purchase_date": "2024-01-10",
+        "value": 2500.00,
+        "status": "active",
+        "owner_id": "UUID"
+    }
+
+Response:
+    201 Created
+
+Errors:
+    400 Bad Request
+    404 Not Found (if owner does not exist)
+
+
+2) GET ALL ASSETS
+GET /api/v1/assets
+Description:
+    Retrieves all assets.
+
+Query Parameters:
+    - skip (int, default=0)
+    - limit (int, default=10)
+    - status (optional filter)
+
+Response:
+    200 OK
+
+
+3) GET ASSET BY ID
+GET /api/v1/assets/{asset_id}
+Description:
+    Retrieves a specific asset by UUID.
+
+Response:
+    200 OK
+    404 Not Found
+
+
+4) UPDATE ASSET
+PUT /api/v1/assets/{asset_id}
+Description:
+    Updates asset information.
+
+Request Body:
+    Any of:
+    - name
+    - description
+    - category
+    - value
+    - status
+
+Response:
+    200 OK
+    404 Not Found
+
+
+5) DELETE ASSET
+DELETE /api/v1/assets/{asset_id}
+Description:
+    Deletes an asset from the system.
+
+Response:
+    200 OK
+    404 Not Found
+
+
+
+============================================================
+RELATIONSHIPS
+============================================================
+
+- One User can own many Assets
+- One Asset belongs to exactly one User
+
+
+
+============================================================
+VALIDATION RULES
+============================================================
+
+- All UUIDs must be valid UUID4
+- Email must be valid format
+- Value must be >= 0
+- Status must match allowed enum values
+- Role must match allowed enum values
+
+
+
+============================================================
+SUCCESS CRITERIA FOR SWAGGER TESTING
+============================================================
+
+- POST endpoints return 201 Created
+- GET endpoints return 200 OK
+- PUT endpoints return 200 OK
+- DELETE endpoints return 200 OK
+- 404 returned for invalid IDs
+- All endpoints include proper documentation and descriptions
+============================================================
